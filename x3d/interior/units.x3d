@@ -69,6 +69,215 @@
             </Shape>
         </Transform>
 
+        <!-- Wyposażenie łazienki. Naprzeciw drzwi (z: 4.0 .. 4.9) WC podwieszane na zabudowie
+             ze spłuczką (x: 0.1 .. 0.3, do 1.1 m - jej wierzch to półeczka pod lustrem), lustro
+             na całą szerokość nad nią. Za ścianką (z: 3.92 .. 4.0) prysznic na podwyższonym brodziku
+             z sufitem podwieszanym, wejście od strony drzwi (x: 0.66 .. 1.2). Umywalka obok WC
+             na zabudowie (od strony prysznica), kaloryfer drabinkowy na ścianie od pokoi (1.3 .. 2.5 m) -->
+        <Transform translation="0.2 0.55 4.45">
+            <Shape DEF="BATH_INSTALLATION">
+                <Appearance DEF="BATH_TILE_APPEARANCE">
+                    <Material diffuseColor="0.86 0.88 0.88"/>
+                </Appearance>
+                <Box size="0.2 1.1 0.9"/>
+            </Shape>
+        </Transform>
+        <Transform translation="0.105 1.3625 4.45">
+            <Shape DEF="BATH_MIRROR">
+                <Appearance DEF="BATH_MIRROR_APPEARANCE">
+                    <Material diffuseColor="0.70 0.76 0.80" specularColor="1 1 1" shininess="0.9"/>
+                </Appearance>
+                <Box size="0.01 0.475 0.86"/>
+            </Shape>
+        </Transform>
+        <Transform translation="0.24 1.15 3.96">
+            <Shape DEF="BATH_SHOWER_PARTITION">
+                <Appearance USE="BATH_TILE_APPEARANCE"/>
+                <Box size="0.28 2.3 0.08"/>
+            </Shape>
+        </Transform>
+        <Transform translation="0.65 0.1 3.51">
+            <Shape DEF="BATH_SHOWER_TRAY">
+                <Appearance DEF="BATH_CERAMIC_APPEARANCE">
+                    <Material diffuseColor="0.97 0.97 0.97" specularColor="0.4 0.4 0.4" shininess="0.5"/>
+                </Appearance>
+                <Box size="1.1 0.2 0.82"/>
+            </Shape>
+        </Transform>
+        <Transform translation="0.65 0.201 3.51">
+            <Shape DEF="BATH_SHOWER_DRAIN">
+                <Appearance DEF="BATH_CHROME_APPEARANCE">
+                    <Material diffuseColor="0.78 0.78 0.80" specularColor="0.9 0.9 0.9" shininess="0.8"/>
+                </Appearance>
+                <Cylinder radius="0.04" height="0.002"/>
+            </Shape>
+        </Transform>
+        <!-- Sufit łazienki obniżony do 2.3 m, nad brodzikiem sufit podwieszany o 0.3 m niżej (2.0 m) -->
+        <Transform translation="0.65 2.45 4.0">
+            <Shape DEF="BATH_CEILING">
+                <Appearance USE="INTERIOR_WALL_APPEARANCE"/>
+                <Box size="1.1 0.3 1.8"/>
+            </Shape>
+        </Transform>
+        <Transform translation="0.65 2.15 3.51">
+            <Shape DEF="BATH_SHOWER_CEILING">
+                <Appearance USE="INTERIOR_WALL_APPEARANCE"/>
+                <Box size="1.1 0.3 0.82"/>
+            </Shape>
+        </Transform>
+
+        <!-- WC: x = 0 to front zabudowy, miska w stronę +x -->
+        <Transform translation="0.3 0 4.66">
+            <Group DEF="BATH_TOILET">
+                <Transform translation="0.15 0.3 0">
+                    <Shape>
+                        <Appearance USE="BATH_CERAMIC_APPEARANCE"/>
+                        <Box size="0.3 0.16 0.36"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0.3 0.3 0">
+                    <Shape>
+                        <Appearance USE="BATH_CERAMIC_APPEARANCE"/>
+                        <Cylinder radius="0.18" height="0.15"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0.15 0.39 0">
+                    <Shape>
+                        <Appearance USE="BATH_CERAMIC_APPEARANCE"/>
+                        <Box size="0.3 0.018 0.36"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0.3 0.39 0">
+                    <Shape>
+                        <Appearance USE="BATH_CERAMIC_APPEARANCE"/>
+                        <Cylinder radius="0.185" height="0.02"/>
+                    </Shape>
+                </Transform>
+                <!-- Przycisk spłuczki na froncie zabudowy -->
+                <Transform translation="0.005 0.98 0">
+                    <Shape>
+                        <Appearance USE="BATH_CHROME_APPEARANCE"/>
+                        <Box size="0.01 0.15 0.22"/>
+                    </Shape>
+                </Transform>
+            </Group>
+        </Transform>
+
+        <!-- Umywalka: z = 0 to ściana, misa w stronę -z (tu obrócona - na froncie zabudowy, w stronę +x) -->
+        <Transform translation="0.3 0 4.2" rotation="0 1 0 -1.5708">
+            <Group DEF="BATH_SINK">
+                <Transform translation="0 0.75 -0.14">
+                    <Shape>
+                        <Appearance USE="BATH_CERAMIC_APPEARANCE"/>
+                        <Box size="0.36 0.1 0.28"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0 0.825 -0.265">
+                    <Shape>
+                        <Appearance USE="BATH_CERAMIC_APPEARANCE"/>
+                        <Box size="0.36 0.05 0.03"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0 0.825 -0.025">
+                    <Shape>
+                        <Appearance USE="BATH_CERAMIC_APPEARANCE"/>
+                        <Box size="0.36 0.05 0.05"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0.165 0.825 -0.15">
+                    <Shape DEF="BATH_SINK_SIDE">
+                        <Appearance USE="BATH_CERAMIC_APPEARANCE"/>
+                        <Box size="0.03 0.05 0.2"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="-0.165 0.825 -0.15"><Shape USE="BATH_SINK_SIDE"/></Transform>
+                <Transform translation="0 0.91 -0.025">
+                    <Shape>
+                        <Appearance USE="BATH_CHROME_APPEARANCE"/>
+                        <Cylinder radius="0.015" height="0.12"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0 0.955 -0.075">
+                    <Shape>
+                        <Appearance USE="BATH_CHROME_APPEARANCE"/>
+                        <Box size="0.02 0.02 0.1"/>
+                    </Shape>
+                </Transform>
+            </Group>
+        </Transform>
+
+        <!-- Kaloryfer drabinkowy: z = 0 to ściana, x = 0 środek, w stronę +z (tu obrócony - ściana od pokoi);
+             rury pionowe, 12 szczebli, uchwyty do ściany -->
+        <Transform translation="0.65 0 4.9" rotation="0 1 0 3.14159">
+            <Group DEF="BATH_RADIATOR">
+                <!-- Od połowy wysokości łazienki (1.15 m) do 10 cm pod sufitem (2.2 m), 10 szczebli -->
+                <Transform translation="0.25 1.675 0.08">
+                    <Shape DEF="BATH_RADIATOR_TUBE">
+                        <Appearance DEF="BATH_RADIATOR_APPEARANCE">
+                            <Material diffuseColor="0.95 0.95 0.95" specularColor="0.3 0.3 0.3"/>
+                        </Appearance>
+                        <Cylinder radius="0.02" height="1.05"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="-0.25 1.675 0.08"><Shape USE="BATH_RADIATOR_TUBE"/></Transform>
+                <Transform translation="0 1.225 0.08" rotation="0 0 1 1.5708">
+                    <Shape DEF="BATH_RADIATOR_RUNG">
+                        <Appearance USE="BATH_RADIATOR_APPEARANCE"/>
+                        <Cylinder radius="0.011" height="0.46"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0 1.325 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0 1.425 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0 1.525 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0 1.625 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0 1.725 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0 1.825 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0 1.925 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0 2.025 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0 2.125 0.08" rotation="0 0 1 1.5708"><Shape USE="BATH_RADIATOR_RUNG"/></Transform>
+                <Transform translation="0.25 1.275 0.03" rotation="1 0 0 1.5708">
+                    <Shape DEF="BATH_RADIATOR_BRACKET">
+                        <Appearance USE="BATH_RADIATOR_APPEARANCE"/>
+                        <Cylinder radius="0.01" height="0.06"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="-0.25 1.275 0.03" rotation="1 0 0 1.5708"><Shape USE="BATH_RADIATOR_BRACKET"/></Transform>
+                <Transform translation="0.25 2.075 0.03" rotation="1 0 0 1.5708"><Shape USE="BATH_RADIATOR_BRACKET"/></Transform>
+                <Transform translation="-0.25 2.075 0.03" rotation="1 0 0 1.5708"><Shape USE="BATH_RADIATOR_BRACKET"/></Transform>
+            </Group>
+        </Transform>
+
+        <!-- Słuchawka prysznica na drążku: x = 0 to ściana, w stronę +x -->
+        <Transform translation="0.1 0 3.51">
+            <Group DEF="BATH_SHOWER_HEAD">
+                <Transform translation="0.05 1.5 0">
+                    <Shape>
+                        <Appearance USE="BATH_CHROME_APPEARANCE"/>
+                        <Cylinder radius="0.012" height="0.9"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0.019 1.07 0">
+                    <Shape DEF="BATH_SHOWER_BAR_BRACKET">
+                        <Appearance USE="BATH_CHROME_APPEARANCE"/>
+                        <Box size="0.038 0.03 0.02"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0.019 1.93 0"><Shape USE="BATH_SHOWER_BAR_BRACKET"/></Transform>
+                <Transform translation="0.102 1.85 0">
+                    <Shape>
+                        <Appearance USE="BATH_CHROME_APPEARANCE"/>
+                        <Box size="0.08 0.02 0.02"/>
+                    </Shape>
+                </Transform>
+                <Transform translation="0.19 1.85 0">
+                    <Shape>
+                        <Appearance USE="BATH_CHROME_APPEARANCE"/>
+                        <Cylinder radius="0.06" height="0.025"/>
+                    </Shape>
+                </Transform>
+            </Group>
+        </Transform>
+
         <!-- Ściana od holu z drzwiami wejściowymi (x: 1.35 .. 2.25) -->
         <Transform translation="0.675 1.3 3.0">
             <Shape DEF="UNIT_HALL_WALL_SHORT">
@@ -549,6 +758,18 @@
 
         <Transform translation="4.642 1.3 3.55"><Shape USE="UNIT_BATH_WALL"/></Transform>
         <Transform translation="4.642 2.35 4.45"><Shape USE="UNIT_BATH_LINTEL"/></Transform>
+
+        <Transform translation="5.692 0.55 4.45"><Shape USE="BATH_INSTALLATION"/></Transform>
+        <Transform translation="5.787 1.3625 4.45"><Shape USE="BATH_MIRROR"/></Transform>
+        <Transform translation="5.652 1.15 3.96"><Shape USE="BATH_SHOWER_PARTITION"/></Transform>
+        <Transform translation="5.242 0.1 3.51"><Shape USE="BATH_SHOWER_TRAY"/></Transform>
+        <Transform translation="5.242 0.201 3.51"><Shape USE="BATH_SHOWER_DRAIN"/></Transform>
+        <Transform translation="5.242 2.45 4.0"><Shape USE="BATH_CEILING"/></Transform>
+        <Transform translation="5.242 2.15 3.51"><Shape USE="BATH_SHOWER_CEILING"/></Transform>
+        <Transform translation="5.592 0 4.66" rotation="0 1 0 3.14159"><Group USE="BATH_TOILET"/></Transform>
+        <Transform translation="5.592 0 4.2" rotation="0 1 0 1.5708"><Group USE="BATH_SINK"/></Transform>
+        <Transform translation="5.242 0 4.9" rotation="0 1 0 3.14159"><Group USE="BATH_RADIATOR"/></Transform>
+        <Transform translation="5.792 0 3.51" rotation="0 1 0 3.14159"><Group USE="BATH_SHOWER_HEAD"/></Transform>
 
         <Transform translation="5.217 1.3 3.0"><Shape USE="UNIT_HALL_WALL_SHORT"/></Transform>
         <Transform translation="1.821 1.3 3.0"><Shape USE="UNIT_HALL_WALL_LONG"/></Transform>
